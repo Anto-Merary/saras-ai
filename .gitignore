@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.env
+.env.*
+.local/
+.netlify/
+work/
+*.dpapi
+*.sqlite*
+*.db
+*.log
+twilio-account.txt
+twilio-from.txt

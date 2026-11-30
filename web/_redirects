@@ -1,0 +1,4 @@
+/api/*           https://hip-sewing-forgot-lesser.trycloudflare.com/api/:splat           200!
+/twilio/menu     https://hip-sewing-forgot-lesser.trycloudflare.com/twilio/menu          200!
+/twilio/callback/* https://hip-sewing-forgot-lesser.trycloudflare.com/twilio/callback/:splat 200!
+/twilio/audio/*  https://hip-sewing-forgot-lesser.trycloudflare.com/twilio/audio/:splat  200!

@@ -1,0 +1,51 @@
+{
+  "retrieved_utc": "2026-11-30T15:33:03.919625+00:00",
+  "sha256": "a3e6eb099a2cd6e5b53c055aa58a49ea2fea06ababddb92684a2d171b5e4039c",
+  "schemes": {
+    "PMEGP": {
+      "name": "Prime Minister's Employment Generation Programme",
+      "facts": {
+        "eligibility": "• Any individual, above 18 years of age • There will be no income ceiling for assistance for setting up projects under PMEGP. • For setting up of project costing above Rs.10 lakhs in the Manufacturing sector and above Rs. 5 lakhs in the Business /Service sector, the beneficiaries should possess at least VIII standard pass educational qualification. • Assistance under the scheme is available only for new projects sanctioned specifically under the PMEGP. • Existing Units (including the units under PMRY, MUDRA, REGP or any other scheme of Government of India or State Government) and the units that have already availed Government Subsidy under any other scheme of Government of India or State Government are not eligible. • Also, other eligibility conditions as mentioned in the PMEGP Guidelines.",
+        "benefit": "Margin Money is a subsidy provided as a percentage of the total project cost. It reduces your apparent loan amount. Subsidy varies from 15% to 35% based on location and the applicant's category (e.g., general, SC/ST). Categories of beneficiaries under PMEGP (for setting up of new enterprises) Beneficiary's contribution (of project cost) Rate of Subsidy (of project cost) Area (location of project/unit) Urban Rural General Category 10% 15% 25% Special Category (including SC, ST, OBC, Minorities, Women, Ex-Servicemen, Trans genders, Differently abled, NER, Aspirational Districts, Hill and Border areas (as notified by the Government) etc. 05% 25% 35%",
+        "documents": "The beneficiaries need to submit Photo, Aadhaar, PAN, mobile number, bank details, educational qualifications details and the below mentioned documents for the registration. • Caste Certificate • Special Category Certificate, wherever required. • Rural Area certificate • Detail Project Report (DPR) • Education/ EDP/Skill Development training certificate • Any other applicable document: The beneficiary may be required to provide additional document or information as per the requirement prescribed by the MoMSME.",
+        "application": "You can apply through the PMEGP portal by registering /filling out the online application form with the required documents. Also, Offline PMEGP applications can be downloaded in regional languages and shall be submitted to the nearest Implementing Agency.",
+        "offline": "You can contact the designated support desk on the PMEGP portal or can also visit the nearest State Offices of KVIC, State Khadi and Village Industries Boards (KVIBs), District Industries Centers (DICs) for assistance."
+      },
+      "sources": [
+        "https://common-pmegp.msme.gov.in/Home/FAQ",
+        "https://common-pmegp.msme.gov.in/Home/GetFAQDataHomePage"
+      ]
+    },
+    "TWEES": {
+      "name": "Tamil Nadu Women Entrepreneurs Empowerment Scheme",
+      "facts": {
+        "overview": [
+          "Scheme for women/Transgender entrepreneurs, especially from economically and socially disadvantaged backgrounds. பெண்கள்/மூன்றாம் பாலினத்தவர்கள் தொழில்முனைவோர்களுக்கான திட்டம், குறிப்பாக பொருளாதார மற்றும் சமூக ரீதியாக பின்தங்கிய பின்னணியிலிருந்து வருபவர்களுக்கு.",
+          "Applicants must be of age between 18-55 years விண்ணப்பதாரர்கள் வயது 18 முதல் 55 ஆண்டுகள் வரை இருக்க வேண்டும்",
+          "No minimum educational qualifications required குறைந்தபட்ச கல்வித் தகுதி தேவையில்லை",
+          "Manufacturing / Trading / Service projects with maximum Project costs Rs.10.00 lakh. உற்பத்தி / வர்த்தகம் / சேவை திட்டங்களுக்கு அதிகபட்ச திட்ட மதிப்பு ரூ.10.00 லட்சம் வரை அனுமதி",
+          "Promoter’s contribution 5% for all category அனைத்து பிரிவுகளுக்கும் தொழில் நிறுவனரின் பங்களிப்பு திட்ட மதிப்பில் 5%",
+          "Individual Based Capital Subsidy @ 25% of the Project cost (Maximum Rs.2.00 lakh) தனிநபர் மானியம் திட்ட மதிப்பில் 25% (அதிகபட்சம் ரூ.2.00 லட்சம்)",
+          "Must be a Domicile of Tamilnadu தமிழ்நாட்டைச் சேர்ந்தவர் ஆக இருக்க வேண்டும்",
+          "No Ceiling on Income Limit வருமான உச்சவரம்பு எதுவும் இல்லை",
+          "KKT women beneficiary intended to avail loan for expansion can top up under this scheme. தொழிலின் விரிவாக்கத்திற்காக கடன் பெற விரும்பும் KKT மகளிர் பயனாளிகள் இந்தத் திட்டத்தின் கீழ் கூடுதல் (Top-up) கடனை பெறலாம்."
+        ],
+        "documents": [
+          "Aadhar Card / ஆதார் அட்டை.",
+          "Ration Card / ரேஷன் அட்டை.",
+          "Project Report / திட்ட அறிக்கை.",
+          "Community Certificate / சாதிச்சான்றிதழ்.",
+          "Transfer Certificate / SSLC / HSC / Diploma / Degree Certificate (Not Mandatory). இடமாற்றச் சான்றிதழ் / SSLC / HSC / டிப்ளமோ / பட்டச் சான்றிதழ் (கட்டாயமல்ல).",
+          "Quotation with GST Number of the vendor. விற்பனையாளர் GST எண்ணுடன் கூடிய விலைப்புள்ளி.",
+          "Colour Passport size Photo. பாஸ்போர்ட் அளவு புகைப்படம்.",
+          "Bank Passbook. வங்கி இருப்புக் கையேடு.",
+          "Differently -abled / Transgenders/Widows/Destitute Widows/Women Below Poverty Line (BPL)  with valid certificate (Only special category person has to upload). மாற்றுதிறனாளிகள் / மூன்றாம் பாலினத்தவர்/ விதவைகள்/ ஆதரவற்ற விதவைகள்/ வறுமைக் கோட்டுக்கு கீழ் ஆகியோருக்கான சான்றிதழ்  (சிறப்பு வகை நபர் மட்டும் பதிவேற்ற வேண்டும்)."
+        ]
+      },
+      "sources": [
+        "https://www.msmeonline.tn.gov.in/twees/twees_desc.php",
+        "https://www.msmeonline.tn.gov.in/twees/twees_docs.php"
+      ]
+    }
+  }
+}
