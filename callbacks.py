@@ -1,6 +1,7 @@
 """Request a single Twilio callback from the public phone-number form."""
 import hashlib
 import hmac
+import json
 import os
 import re
 import sqlite3
@@ -15,17 +16,39 @@ import httpx
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field, UUID4
+import callback_otp
 
 router = APIRouter()
 WEB = Path(__file__).with_name("web")
 ACTIVE_STATES = {"submitting", "queued", "ringing", "in-progress", "initiated"}
 TWILIO_STATES = {"queued", "initiated", "ringing", "in-progress", "completed", "busy",
                  "failed", "no-answer", "canceled"}
+TESTER_SETUP = "This mobile isn’t set up for demo calls yet. Ask the organizer to add it as a verified Voice tester."
+
+def select_sender(destination, default):
+    path = os.getenv("TWILIO_TRIAL_ROUTES_FILE")
+    if not path:
+        return default
+    try:
+        routes = json.loads(Path(path).read_text(encoding="utf-8-sig"))
+        if not isinstance(routes, dict) or not all(
+            re.fullmatch(r"\+91[6-9][0-9]{9}", to) and isinstance(sender, str)
+            and re.fullmatch(r"\+[1-9][0-9]{7,14}", sender) for to, sender in routes.items()
+        ):
+            raise ValueError("Invalid trial Voice routes")
+    except (OSError, ValueError):
+        raise HTTPException(503, "The demo calling setup is unavailable. Please contact the organizer.")
+    if destination not in routes:
+        raise HTTPException(403, TESTER_SETUP)
+    return routes[destination]
 
 class Callback(BaseModel):
     phone: str = Field(min_length=8, max_length=32)
     consent: Literal[True]
     request_id: UUID4
+
+class VerifiedCallback(Callback):
+    code: str | None = Field(default=None, pattern=r"^[0-9]{6}$")
 
 def indian_mobile(value):
     number = re.sub(r"[\s()-]", "", value)
@@ -43,6 +66,9 @@ def database():
         status TEXT NOT NULL, sid TEXT, error TEXT, checked REAL NOT NULL DEFAULT 0)""")
     db.execute("""CREATE TABLE IF NOT EXISTS language_choices (
         id TEXT PRIMARY KEY REFERENCES callbacks(id) ON DELETE CASCADE)""")
+    db.execute("""CREATE TABLE IF NOT EXISTS otp_requests (
+        id TEXT PRIMARY KEY, destination TEXT NOT NULL, created REAL NOT NULL,
+        state TEXT NOT NULL, sid TEXT, attempts INTEGER NOT NULL DEFAULT 0, last_check REAL NOT NULL DEFAULT 0)""")
     db.execute("PRAGMA foreign_keys = ON")
     return db
 
@@ -70,7 +96,7 @@ def dial_config():
     token = os.getenv("TWILIO_AUTH_TOKEN")
     sender = os.getenv("TWILIO_FROM_NUMBER")
     origin = os.getenv("SCHEME_PUBLIC_WSS_ORIGIN", "")
-    if not all((account, token, sender)) or not origin.startswith("wss://"):
+    if not all((account, token, sender or os.getenv("TWILIO_TRIAL_ROUTES_FILE"))) or not origin.startswith("wss://"):
         raise HTTPException(503, "The callback service is temporarily unavailable.")
     return (f"https://api.twilio.com/2010-04-01/Accounts/{account}/Calls",
             (account, token), sender, callback_origin("https://" + origin[6:].rstrip("/")))
@@ -80,6 +106,8 @@ def callback_origin(fallback):
 
 def receipt(row):
     message = row["error"] or ""
+    if message == "Twilio could not place this call. Twilio code 573002.":
+        message = provider_error(573002)
     if row["status"] == "completed":
         with closing(database()) as db:
             chosen = db.execute("SELECT 1 FROM language_choices WHERE id=?", (row["id"],)).fetchone()
@@ -88,6 +116,8 @@ def receipt(row):
     return {"request_id": row["id"], "status": row["status"], "message": message}
 
 def provider_error(code):
+    if str(code) == "573002":
+        return "Twilio rejected the caller ID for this mobile. Ask the organizer to check its assigned Voice number in Twilio."
     if code in (21219, 14111):
         return "Twilio can call only verified numbers in this trial. Add this mobile under verified recipients in Twilio."
     if code in (21215, 13227):
@@ -102,9 +132,7 @@ def provider_error(code):
 def landing():
     return FileResponse(WEB / "index.html", headers={"Cache-Control":"no-cache"})
 
-@router.post("/api/callbacks")
-async def request_callback(body: Callback, request: Request):
-    endpoint, auth, sender, origin = dial_config()
+def callback_target(body, request, origin):
     visitor_origin = request.headers.get("origin")
     site_origin = os.environ.get("CALLBACK_SITE_ORIGIN", "").rstrip("/")
     if visitor_origin and visitor_origin not in {origin, site_origin, "http://127.0.0.1:8127", "http://localhost:8127"}:
@@ -112,6 +140,27 @@ async def request_callback(body: Callback, request: Request):
     dest = indian_mobile(body.phone)
     key = str(body.request_id)
     target = hmac.new(os.environ["SCHEME_LINE_TOKEN"].encode(), dest.encode(), hashlib.sha256).hexdigest()
+    return dest, key, target
+
+@router.post("/api/callbacks/otp")
+async def request_code(body: Callback, request: Request):
+    _, auth, sender, origin = dial_config()
+    dest, key, target = callback_target(body, request, origin)
+    select_sender(dest, sender)
+    return await callback_otp.start(database, key, target, dest, auth)
+
+@router.post("/api/callbacks")
+async def request_callback(body: VerifiedCallback, request: Request):
+    endpoint, auth, sender, origin = dial_config()
+    dest, key, target = callback_target(body, request, origin)
+    with closing(database()) as db:
+        old = db.execute("SELECT * FROM callbacks WHERE id=?", (key,)).fetchone()
+        if old:
+            if old["destination"] != target:
+                raise HTTPException(409, "Please start a new call request.")
+            return receipt(old)
+    sender = select_sender(dest, sender)
+    await callback_otp.check(database, key, target, dest, body.code, auth)
     now = time.time()
     with closing(database()) as db, db:
         db.execute("BEGIN IMMEDIATE")

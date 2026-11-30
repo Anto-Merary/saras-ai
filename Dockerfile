@@ -3,7 +3,7 @@ WORKDIR /opt/scheme-line
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY catalogue.py conversation.py speech.py server.py twilio_phone.py schemes.json reviewed.sha256 welcome.wav ./
-COPY callbacks.py spoken.py ./
+COPY callbacks.py callback_otp.py spoken.py ./
 COPY web ./web
 USER 65534:65534
 EXPOSE 8127

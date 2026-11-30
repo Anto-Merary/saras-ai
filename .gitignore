@@ -13,3 +13,5 @@ work/
 *.log
 twilio-account.txt
 twilio-from.txt
+twilio-trial-routes.json
+twilio-verify-service.txt

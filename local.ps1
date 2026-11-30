@@ -7,6 +7,14 @@ $routeFile = Join-Path $privateDir 'scheme-route.dpapi'
 $twilioFile = Join-Path $privateDir 'twilio-token.dpapi'
 $twilioAccount = Join-Path $privateDir 'twilio-account.txt'
 $twilioSender = Join-Path $privateDir 'twilio-from.txt'
+$verifyFile = Join-Path $privateDir 'twilio-verify-service.txt'
+if (-not $env:TWILIO_VERIFY_SERVICE_SID -and (Test-Path -LiteralPath $verifyFile)) {
+    $env:TWILIO_VERIFY_SERVICE_SID = (Get-Content -Raw -LiteralPath $verifyFile).Trim()
+}
+$trialRoutes = Join-Path $privateDir 'twilio-trial-routes.json'
+if (-not $env:TWILIO_TRIAL_ROUTES_FILE -and (Test-Path -LiteralPath $trialRoutes)) {
+    $env:TWILIO_TRIAL_ROUTES_FILE = (Resolve-Path -LiteralPath $trialRoutes).Path
+}
 function Read-PrivateValue($path) {
     $value = Get-Content -Raw -LiteralPath $path | ConvertTo-SecureString
     return [System.Net.NetworkCredential]::new('', $value).Password
